@@ -56,9 +56,8 @@ nav.bar svg{width:23px;height:23px}
 .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-right:4px}
 .fat{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border-radius:16px;padding:14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
 .fat i{width:12px;height:12px;border-radius:50%;flex-shrink:0}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex-shrink:0;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--t2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--t2)}
 .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .seg{display:flex;background:#e2e8f0;border-radius:14px;padding:3px;margin-bottom:12px}
 .seg button{flex:1;padding:9px;border-radius:11px;font-weight:700;font-size:13px;color:var(--t2)}
@@ -238,7 +237,8 @@ function vDesp(){
   return `
   <input type="text" id="busca" placeholder="🔍 Buscar em todas as despesas…" value="${esc(busca)}" oninput="setBusca(this.value)" style="margin-bottom:10px">
   ${modoBusca?'':`<div class="chips">${chipsO}</div>
-  <div class="seg"><button class="${filtroSt==='todos'?'on':''}" onclick="setFS('todos')">Todas</button><button class="${filtroSt==='apagar'?'on':''}" onclick="setFS('apagar')">A pagar · ${fmt(totA)}</button><button class="${filtroSt==='pago'?'on':''}" onclick="setFS('pago')">Pagas</button></div>`}
+  <div class="seg"><button class="${filtroSt==='todos'?'on':''}" onclick="setFS('todos')">Todas</button><button class="${filtroSt==='apagar'?'on':''}" onclick="setFS('apagar')">A pagar</button><button class="${filtroSt==='pago'?'on':''}" onclick="setFS('pago')">Pagas</button></div>
+  <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin:-2px 2px 12px"><span style="color:var(--red)">A pagar: ${fmt(totA)}</span><span style="color:var(--green)">Pago: ${fmt(totP)}</span></div>`}
   ${pagarTudo}
   ${modoBusca?`<div class="h2" style="margin-top:4px">${res.length} resultado(s) em todos os meses</div>`:''}
   ${res.length?res.map(despRow).join(''):'<div class="empty">Nenhuma despesa aqui</div>'}
